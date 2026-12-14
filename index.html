@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>blestly ♡ Rina</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>blestly</title>
 <style>@font-face{font-family:Comfortaa;src:url("Comfortaa.ttf") format("truetype");font-weight:300 700;font-display:swap}main p{max-width:min(40vw,490px);line-height:1.75;text-wrap:pretty}main strong{display:block;font-size:1.18em;margin-bottom:6px}@media(max-width:760px){main p{max-width:460px}header{gap:10px}nav a{font-size:12px}}
 *{box-sizing:border-box}body{margin:0;color:#fff7ff;background:#110d20;font:16px/1.6 "Comfortaa",sans-serif}a{color:inherit;text-decoration:none}header,footer,section{display:flex;align-items:center;justify-content:space-between;padding:24px 8%;gap:24px;flex-wrap:wrap}header{position:absolute;width:100%;z-index:3;border-bottom:1px solid #ffffff24}b,h1,h2{font:italic 32px Georgia;letter-spacing:-.05em}nav{display:flex;gap:32px;font-size:15px}a:hover{color:#efc9ff}main{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 63% 40%,#9557ed,#482893 46%,#211639 85%);min-height: min(94vh,880px);display:flex;align-items:center;padding:145px 8% 115px}main:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 71%,#110d20);z-index:-1}
 figure{margin:0;position:absolute;inset:0 0 0 auto;width:55%;z-index:-2;mask-image:linear-gradient(90deg,transparent,black 23%);overflow:hidden}img{height:100%;width:210%;object-fit:cover;object-position:left center;mask-image:linear-gradient(90deg,black 39%,transparent 48%)}
@@ -18,9 +18,90 @@ section{padding-block:58px}h2{font-size:54px;margin:6px 0}article{max-width:530p
 <main><figure><img src="rina.png" alt="Рина с серебристыми волосами и заколкой-звездой"></figure><div><h1>blestly</h1><p>Люблю играть в доту. Буду рада видеть тебя, солнышко ♡</p><a class="btn" href="https://www.twitch.tv/blestly" target="_blank" rel="noopener">Смотреть на Twitch <span>↗</span></a></div></main>
 <section id="socials"><a href="https://t.me/blestly" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 11 22 3l-4 18-7-5 7-9-10 8z" fill="currentColor" stroke-linejoin="round"/></svg><span>Telegram</span></a><a href="https://tiktok.com/@blestly" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M14 2h3q.5 5 5 5v4q-3 0-5-2v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3V2Z" fill="currentColor" stroke="none"/></svg><span>TikTok</span></a><a href="https://instagram.com/blestlybae" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r=".6"/></svg><span>Instagram</span></a><a href="https://steamcommunity.com/id/blestly" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="16.5" cy="7.5" r="5.5"/><circle cx="16.5" cy="7.5" r="2.6"/><circle cx="8" cy="17" r="4"/><path d="M1 14 8 17M8 13l3-6m1 10 5-4"/></svg><span>Steam</span></a></section><section class="heroes"><article><small>ЛЮБИМЫЕ ГЕРОИ В DOTA 2</small><p>Hoodwink　·　Phantom Assassin　·　Queen of Pain　·　Io</p></article></section>
 <footer id="contact">Для сотрудничества <a href="mailto:blestly@outlook.com">blestly@outlook.com　↗</a></footer>
-<script>for(let j=0;j<52;j++){let s=document.createElement('i');s.ariaHidden='true';s.textContent=j%6?'·':'✦';s.style.cssText='left:'+j*37%99+'%;top:'+j*61%98+'%;font-size:'+(j%6?14:24)+'px;animation-delay:-'+j*.31+'s;z-index:-1';document.querySelector('main').append(s)}</script></html>
+<script>for(let j=0;j<52;j++){let s=document.createElement('i');s.ariaHidden='true';s.textContent=j%6?'·':'✦';s.style.cssText='left:'+j*37%99+'%;top:'+j*61%98+'%;font-size:'+(j%6?14:24)+'px;animation-delay:-'+j*.31+'s;z-index:-1';document.querySelector('main').append(s)}</script><style>
+figure .motion{position:absolute;inset:0 auto auto 0;height:100%;width:210%;object-fit:cover;object-position:left center;mask-image:linear-gradient(90deg,black 39%,transparent 48%);pointer-events:none}
+@media(max-width:760px){figure .motion{object-position:left 30%;mask-image:linear-gradient(90deg,black 39%,transparent 47%)}}
+</style>
+<script>
+(()=>{
+const pic=document.querySelector('figure img'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+async function start(){
+await pic.decode();
+const W=1536,H=1024,make=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+function layer(path,x,y,blur){
+ const c=make(),g=c.getContext('2d');g.filter='blur('+blur+'px)';g.fill(new Path2D(path));g.filter='none';g.globalCompositeOperation='source-in';g.drawImage(pic,0,0,W,H);c.className='motion';c.setAttribute('aria-hidden','true');c.style.transformOrigin=(x/W*100)+'% '+(y/H*100)+'%';pic.parentElement.append(c);return c
+}
+const left=layer('M-30 -30H115Q90 420 150 680L200 810 52 1024H-30Z',70,50,12);
+const right=layer('M602 0H734Q735 480 809 612L940 810Q756 546 489 661Q632 484 602 0',675,88,14);
+const bangs=layer('M150 80H551L500 306Q325 370 158 312Z',344,65,10);
+const shoulder=layer('M-10 1035V928Q79 785 316 814Q653 434 839 923L941 1040Z',400,1024,10);
+const silk=make(),ctx=silk.getContext('2d');silk.className='motion';silk.setAttribute('aria-hidden','true');pic.parentElement.append(silk);
+const strands=[[80,90,7,410,97,898],[106,163,19,531,125,822],[659,93,566,544,806,658],[683,42,646,517,867,714],[606,172,651,414,495,601],[430,26,452,173,413,340],[333,23,320,211,344,360]];
+const chest=document.createElement('div');
+chest.style.cssText='position:absolute;inset:0;transform-origin:32% 64%;will-change:transform';
+pic.parentElement.append(chest);
+chest.append(pic,left,right,bangs,shoulder,silk);
+const eyes=make();eyes.className='motion';eyes.setAttribute('aria-hidden','true');chest.append(eyes);
+const eyeCtx=eyes.getContext('2d');
+const source=document.createElement('canvas');source.width=470;source.height=166;
+const sc=source.getContext('2d');sc.drawImage(pic,-95,-300);
+const raw=sc.getImageData(0,0,470,166),pixels=sc.createImageData(470,166);
+const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+function lid(lo,hi,inner,outer,arch,shift){
+ for(let X=lo;X<hi;X++){
+ const u=(X-lo)/(hi-lo),taper=Math.sin(Math.PI*u)**1.5;
+ const center=inner+(outer-inner)*u+arch*4*u*(1-u);
+ const amount=shift*taper;
+ for(let Y=Math.floor(center)-50;Y<=center+39;Y++){
+ const y=Y-300;if(y<0||y>=166)continue;
+ const dy=Y-center,weight=1-smooth(Math.abs(dy)/(dy<0?49:38));
+ const src=Math.max(0,Math.min(164.99,y-weight*amount)),row=Math.floor(src),mix=src-row;
+ const k=4*(y*470+X-95),a=4*(row*470+X-95);
+ for(let c=0;c<3;c++)pixels.data[k+c]=raw.data[a+c]*(1-mix)+raw.data[a+1880+c]*mix;
+ pixels.data[k+3]=255;
+ }
+ }
+}
+function expression(t,b){
 
 
 
+ pixels.data.set(raw.data);
+ lid(121,271,350,400,5,.38*Math.sin(t*1.12)+.14*b);
+ lid(357,536,413,383,1,.62*Math.sin(t*1.12-.12)+.18*b);
+ eyeCtx.putImageData(pixels,95,300);
+}
+
+let last=0,id,clock=0;
+function frame(now){
+ id=requestAnimationFrame(frame);if(now-last<32)return;
+ const dt=Math.min(.06,(now-last)/1000);last=now;clock+=dt;
+ const t=clock,s=Math.sin,b=.92*s(t*1.35)+.08*s(t*2.7),wind=s(t*.96)+.32*s(t*1.71);
+ left.style.transform='rotate('+(-.44*wind)+'deg)';
+ right.style.transform='rotate('+(-.48*(s(t*.96-.64)+.25*s(t*1.71-.5)))+'deg)';
+ bangs.style.transform='rotate('+(.36*s(t*1.08))+'deg)';
+  chest.style.transform='translate3d('+(.065*s(t*1.35-.6))+'%,'+(-.32*s(t*1.35-.32))+'%,0) rotate('+(.115*s(t*1.35-.5))+'deg) scale(1.013)';
+ shoulder.style.transform='translateY('+(-.54*b)+'%) scaleY('+(1+.004*b)+')';
+ expression(t,b);
+ ctx.clearRect(0,0,1000,H);
+ strands.forEach(([x,y,a,d,u,v],j)=>{
+ for(let k=0;k<4;k++){
+ const off=k*3.1,phase=j*.38+k*.18;
+ if(!strands[j].tips)strands[j].tips=[];
+ const tip=strands[j].tips[k]??={x:0,v:0};
+ const force=(j>4?2:9)*(s(t*.96+phase)+.23*s(t*1.89+phase));
+ tip.v+=((force-tip.x)*12-5*tip.v)*dt;tip.x+=tip.v*dt;
+ ctx.beginPath();ctx.moveTo(x+off,y);ctx.quadraticCurveTo(a+off+force*.44,d,u+off+tip.x,v);
+ ctx.strokeStyle=k===1?'rgba(75,26,113,.21)':'rgba(255,230,255,.32)';ctx.lineWidth=k===0?1.45:.85;ctx.stroke()
+ }
+ })
+}
+function sync(){cancelAnimationFrame(id);const stop=reduce.matches||document.hidden;for(const c of [left,right,bangs,shoulder,silk,eyes])c.hidden=stop;if(stop)chest.style.transform='none';if(!stop)id=requestAnimationFrame(frame)}
+reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);sync()
+}
+start().catch(()=>{})
+})();
+</script>
 
 
+</html>
